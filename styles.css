@@ -778,14 +778,17 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary:after {
-  content: "+";
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: linear-gradient(currentColor, currentColor) center / 75% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 75% no-repeat;
   font-size: 22px;
   line-height: 1;
   flex-shrink: 0;
   color: var(--blue);
 }
 details[open] summary:after {
-  content: "−";
+  background-size: 75% 2px, 0 0;
 }
 .faq details p {
   font-size: 12px;
@@ -2471,5 +2474,27 @@ textarea:focus-visible {
   }
   .hero-specimen {
     display: none;
+  }
+}
+
+.ui-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  pointer-events: none;
+}
+.heart[aria-pressed="true"] .ui-icon { fill: currentColor; }
+
+@media (max-width: 768px) {
+  .tool, .quick-add, .close, .cart-item-end button, .quantity button {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

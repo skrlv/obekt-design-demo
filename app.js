@@ -41,6 +41,10 @@ const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(
 const backendRequested =
   localHost && new URLSearchParams(location.search).get("backend") === "1";
 let backendError = "";
+function icon(name) {
+  return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#${name}"/></svg>`;
+}
+
 function announce(message) {
   clearTimeout(toastTimer);
   $("#toast").textContent = message;
@@ -140,10 +144,10 @@ function renderProducts() {
     ? shown
         .map(
           (p) =>
-            `<article class="product-card"><div class="product-photo"><button class="product-image-button" data-product="${esc(p.id)}" aria-label="Рассмотреть «${esc(p.name)}»"><img src="assets/${esc(p.image)}" alt="${esc(p.type)} «${esc(p.name)}», иллюстративная фотография" loading="lazy" width="800" height="1000"></button><span class="product-number">ОБЪЕКТ / ${String(catalog.indexOf(p) + 1).padStart(2, "0")}</span><button class="quick-add" data-product="${esc(p.id)}" aria-label="Выбрать отделку «${esc(p.name)}»">+</button></div><div class="product-meta"><span>${esc(p.type)}</span><span>${esc(p.materials.join(" / "))}</span></div><div class="product-title"><h3><button data-product="${esc(p.id)}">${esc(p.name)}</button></h3><span>${money(p.price)}</span></div><div class="card-swatches" aria-label="Демонстрационные цвета: ${esc(p.colors.map((c) => c.label).join(", "))}">${p.colors.map((c) => `<span class="swatch" style="--swatch:${c.hex}"></span>`).join("")}</div><div class="card-actions"><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favorites.includes(p.id)}" aria-label="${favorites.includes(p.id) ? "Убрать из избранного" : "В избранное"} «${esc(p.name)}»">${favorites.includes(p.id) ? "♥" : "♡"}</button><button data-compare="${esc(p.id)}" aria-pressed="${compare.includes(p.id)}">${compare.includes(p.id) ? "✓ В сравнении" : "⇄ Сравнить"}</button></div></article>`,
+            `<article class="product-card"><div class="product-photo"><button class="product-image-button" data-product="${esc(p.id)}" aria-label="Рассмотреть «${esc(p.name)}»"><img src="assets/${esc(p.image)}" alt="${esc(p.type)} «${esc(p.name)}», иллюстративная фотография" loading="lazy" width="800" height="1000"></button><span class="product-number">ОБЪЕКТ / ${String(catalog.indexOf(p) + 1).padStart(2, "0")}</span><button class="quick-add" data-product="${esc(p.id)}" aria-label="Выбрать отделку «${esc(p.name)}»">${icon("plus")}</button></div><div class="product-meta"><span>${esc(p.type)}</span><span>${esc(p.materials.join(" / "))}</span></div><div class="product-title"><h3><button data-product="${esc(p.id)}">${esc(p.name)}</button></h3><span>${money(p.price)}</span></div><div class="card-swatches" aria-label="Демонстрационные цвета: ${esc(p.colors.map((c) => c.label).join(", "))}">${p.colors.map((c) => `<span class="swatch" style="--swatch:${c.hex}"></span>`).join("")}</div><div class="card-actions"><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favorites.includes(p.id)}" aria-label="${favorites.includes(p.id) ? "Убрать из избранного" : "В избранное"} «${esc(p.name)}»">${icon("heart")}</button><button data-compare="${esc(p.id)}" aria-pressed="${compare.includes(p.id)}">${compare.includes(p.id) ? icon("check") + " В сравнении" : icon("compare") + " Сравнить"}</button></div></article>`,
         )
         .join("")
-    : `<div class="no-results"><h3>${favoritesOnly ? "Здесь будет ваша подборка." : "Пока нет совпадений."}</h3><p>${favoritesOnly ? "Отмечайте понравившиеся предметы сердечком." : "Попробуйте другую категорию или уберите часть фильтров."}</p><button class="text-link" data-reset-filters>Показать все объекты ↗</button></div>`;
+    : `<div class="no-results"><h3>${favoritesOnly ? "Здесь будет ваша подборка." : "Пока нет совпадений."}</h3><p>${favoritesOnly ? "Отмечайте понравившиеся предметы сердечком." : "Попробуйте другую категорию или уберите часть фильтров."}</p><button class="text-link" data-reset-filters>Показать все объекты ${icon("ne")}</button></div>`;
   renderCounts();
 }
 function showDialog(id, trigger) {
@@ -165,7 +169,7 @@ function openProduct(id, trigger) {
   selectedColor = p.colors[0].id;
   selectedMaterial = p.materials[0];
   $("#product-detail").innerHTML =
-    `<div class="detail-photo"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}, иллюстративная фотография" width="800" height="1000"></div><div class="detail-copy"><span class="eyebrow">${esc(p.type)} / КОЛЛЕКЦИЯ 01</span><h2 id="product-title">${esc(p.name)}</h2><p class="detail-description">${esc(p.copy)}</p><dl><div><dt>Размеры</dt><dd>${esc(p.size)}</dd></div><div><dt>Основа</dt><dd>${esc(p.material)}</dd></div></dl><div class="variant-field"><span>Демонстрационный цвет</span><div class="color-choices">${p.colors.map((c, i) => `<button data-color="${esc(c.id)}" aria-pressed="${i === 0}"><span class="swatch" style="--swatch:${c.hex}"></span>${esc(c.label)}</button>`).join("")}</div></div><label class="variant-field">Материал / отделка<select id="product-material">${p.materials.map((m) => `<option>${esc(m)}</option>`).join("")}</select></label><p class="variant-note">Варианты показывают работу выбора. Фото при смене цвета не меняется; изображение иллюстративное.</p><p class="detail-price">${money(p.price)}</p><button class="button blue" data-add="${esc(p.id)}">Добавить в корзину <span>+</span></button><p class="product-feedback" role="status" aria-live="polite"></p><p class="detail-disclaimer">Все названия, цены, отделки и размеры условные. Доставка и оплата не подключены.</p></div>`;
+    `<div class="detail-photo"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}, иллюстративная фотография" width="800" height="1000"></div><div class="detail-copy"><span class="eyebrow">${esc(p.type)} / КОЛЛЕКЦИЯ 01</span><h2 id="product-title">${esc(p.name)}</h2><p class="detail-description">${esc(p.copy)}</p><dl><div><dt>Размеры</dt><dd>${esc(p.size)}</dd></div><div><dt>Основа</dt><dd>${esc(p.material)}</dd></div></dl><div class="variant-field"><span>Демонстрационный цвет</span><div class="color-choices">${p.colors.map((c, i) => `<button data-color="${esc(c.id)}" aria-pressed="${i === 0}"><span class="swatch" style="--swatch:${c.hex}"></span>${esc(c.label)}</button>`).join("")}</div></div><label class="variant-field">Материал / отделка<select id="product-material">${p.materials.map((m) => `<option>${esc(m)}</option>`).join("")}</select></label><p class="variant-note">Варианты показывают работу выбора. Фото при смене цвета не меняется; изображение иллюстративное.</p><p class="detail-price">${money(p.price)}</p><button class="button blue" data-add="${esc(p.id)}">Добавить в корзину <span>${icon("plus")}</span></button><p class="product-feedback" role="status" aria-live="polite"></p><p class="detail-disclaimer">Все названия, цены, отделки и размеры условные. Доставка и оплата не подключены.</p></div>`;
   showDialog("#product-dialog", trigger);
 }
 function add(id) {
@@ -212,12 +216,12 @@ function renderCart() {
         .map((l) => {
           const p = catalog.find((p) => p.id === l.id);
           const key = esc(variantKey(l));
-          return `<article class="cart-item"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}" width="100" height="125"><div class="cart-item-info"><span class="eyebrow">${esc(p.type)}</span><h3>${esc(p.name)}</h3><span>${money(p.price)}</span><small>${esc(p.colors.find((c) => c.id === l.color).label)} / ${esc(l.material)}</small><div class="quantity"><button data-quantity="${key}" data-delta="-1" aria-label="Уменьшить количество «${esc(p.name)}»">−</button><span aria-label="Количество">${l.quantity}</span><button data-quantity="${key}" data-delta="1" aria-label="Увеличить количество «${esc(p.name)}»" ${l.quantity >= 20 ? "disabled" : ""}>+</button></div></div><div class="cart-item-end"><button data-remove="${key}" aria-label="Удалить «${esc(p.name)}»">×</button><strong>${money(p.price * l.quantity)}</strong></div></article>`;
+          return `<article class="cart-item"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}" width="100" height="125"><div class="cart-item-info"><span class="eyebrow">${esc(p.type)}</span><h3>${esc(p.name)}</h3><span>${money(p.price)}</span><small>${esc(p.colors.find((c) => c.id === l.color).label)} / ${esc(l.material)}</small><div class="quantity"><button data-quantity="${key}" data-delta="-1" aria-label="Уменьшить количество «${esc(p.name)}»">${icon("minus")}</button><span aria-label="Количество">${l.quantity}</span><button data-quantity="${key}" data-delta="1" aria-label="Увеличить количество «${esc(p.name)}»" ${l.quantity >= 20 ? "disabled" : ""}>${icon("plus")}</button></div></div><div class="cart-item-end"><button data-remove="${key}" aria-label="Удалить «${esc(p.name)}»">${icon("close")}</button><strong>${money(p.price * l.quantity)}</strong></div></article>`;
         })
         .join("")
-    : `<div class="empty-cart"><span>↗</span><h3>Здесь будет<br>ваша коллекция.</h3><p>Начните с предмета, который вам близок.</p><button class="button blue" data-continue>К коллекции ↗</button></div>`;
+    : `<div class="empty-cart"><span>${icon("ne")}</span><h3>Здесь будет<br>ваша коллекция.</h3><p>Начните с предмета, который вам близок.</p><button class="button blue" data-continue>К коллекции ${icon("ne")}</button></div>`;
   $("#cart-bottom").innerHTML = cart.length
-    ? `<div class="subtotal"><span>Итого</span><strong>${money(totals.total)}</strong></div><p class="cart-explainer">Тестовые цены. Доставка не рассчитывается. Оплата отключена.</p><button class="button blue checkout" data-checkout>Посмотреть демо-заказ ↗</button><p class="detail-disclaimer">Личные и платёжные данные не запрашиваются.</p>`
+    ? `<div class="subtotal"><span>Итого</span><strong>${money(totals.total)}</strong></div><p class="cart-explainer">Тестовые цены. Доставка не рассчитывается. Оплата отключена.</p><button class="button blue checkout" data-checkout>Посмотреть демо-заказ ${icon("ne")}</button><p class="detail-disclaimer">Личные и платёжные данные не запрашиваются.</p>`
     : "";
   if ($("#cart-dialog").open && focus?.quantity) {
     const el = $$("[data-quantity]").find(
@@ -241,7 +245,7 @@ function renderCompare() {
   const row = (title, fn) =>
     `<tr><th scope="row">${title}</th>${chosen.map((p) => `<td>${fn(p)}</td>`).join("")}</tr>`;
   $("#compare-content").innerHTML =
-    `<div class="compare-scroll" tabindex="0" aria-label="Таблица сравнения, можно прокрутить по горизонтали"><table class="compare-table"><caption class="sr-only">Демонстрационные характеристики выбранных предметов</caption><thead><tr><th scope="col">Объект</th>${chosen.map((p) => `<th scope="col"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}, иллюстрация"><h3>${esc(p.name)}</h3><button class="text-link" data-compare="${esc(p.id)}">Убрать ×</button></th>`).join("")}</tr></thead><tbody>${row("Тип", (p) => esc(p.type))}${row("Цена", (p) => money(p.price))}${row("Размеры", (p) => esc(p.size))}${row("Материалы", (p) => esc(p.materials.join(" / ")))}${row("Цвета", (p) => esc(p.colors.map((c) => c.label).join(" / ")))}</tbody></table></div>`;
+    `<div class="compare-scroll" tabindex="0" aria-label="Таблица сравнения, можно прокрутить по горизонтали"><table class="compare-table"><caption class="sr-only">Демонстрационные характеристики выбранных предметов</caption><thead><tr><th scope="col">Объект</th>${chosen.map((p) => `<th scope="col"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}, иллюстрация"><h3>${esc(p.name)}</h3><button class="text-link" data-compare="${esc(p.id)}">Убрать ${icon("close")}</button></th>`).join("")}</tr></thead><tbody>${row("Тип", (p) => esc(p.type))}${row("Цена", (p) => money(p.price))}${row("Размеры", (p) => esc(p.size))}${row("Материалы", (p) => esc(p.materials.join(" / ")))}${row("Цвета", (p) => esc(p.colors.map((c) => c.label).join(" / ")))}</tbody></table></div>`;
 }
 function resetFilters() {
   category = "all";
@@ -265,7 +269,7 @@ function renderPanel() {
     ? catalog
         .map(
           (p) =>
-            `<article class="panel-row ${p.active ? "" : "inactive"}"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}"><div><h3>${esc(p.name)}</h3><p>${esc(p.type)} · ${p.active ? "В каталоге" : "Скрыт"}<br>${esc(p.materials.join(" / "))}</p></div><strong>${money(p.price)}</strong><div class="row-actions"><button data-edit="${esc(p.id)}">Изменить ↗</button><button data-delete="${esc(p.id)}">Удалить ×</button></div></article>`,
+            `<article class="panel-row ${p.active ? "" : "inactive"}"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}"><div><h3>${esc(p.name)}</h3><p>${esc(p.type)} · ${p.active ? "В каталоге" : "Скрыт"}<br>${esc(p.materials.join(" / "))}</p></div><strong>${money(p.price)}</strong><div class="row-actions"><button data-edit="${esc(p.id)}">Изменить ${icon("ne")}</button><button data-delete="${esc(p.id)}">Удалить ${icon("close")}</button></div></article>`,
         )
         .join("")
     : '<p class="demo-note">Каталог пуст. Добавьте первый демонстрационный объект.</p>';
@@ -494,7 +498,7 @@ document.addEventListener("click", async (event) => {
   if (t.matches("[data-checkout]")) {
     const v = cartTotals(cart, catalog);
     $("#cart-bottom").innerHTML =
-      `<div class="order-result" role="status"><span class="eyebrow">ДЕМО-СЦЕНАРИЙ ЗАВЕРШЁН</span><h3>Ваш выбор собран.</h3><p>В подборке ${v.count} шт. / ${money(v.total)}</p><p>Это тестовый просмотр. Заказ не создан, деньги не списаны. Корзина сохранена. Оплата и доставка не подключены.</p><button class="text-link" data-back-cart>Вернуться к корзине ↗</button></div>`;
+      `<div class="order-result" role="status"><span class="eyebrow">ДЕМО-СЦЕНАРИЙ ЗАВЕРШЁН</span><h3>Ваш выбор собран.</h3><p>В подборке ${v.count} шт. / ${money(v.total)}</p><p>Это тестовый просмотр. Заказ не создан, деньги не списаны. Корзина сохранена. Оплата и доставка не подключены.</p><button class="text-link" data-back-cart>Вернуться к корзине ${icon("ne")}</button></div>`;
     $("[data-back-cart]").focus();
   }
   if (t.matches("[data-back-cart]")) {

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="m5 19 14-14M5 5h14v14"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 6 18M4 4v6h6"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20 3.5 12a5.4 5.4 0 0 1 8.5-6.5A5.4 5.4 0 0 1 20.5 12Z"/></symbol>
+</svg>

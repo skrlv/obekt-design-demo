@@ -228,6 +228,6 @@ if (
     throw new Error("Некорректный PORT");
   const app = await createApp();
   app.listen(port, "127.0.0.1", () =>
-    console.log(`ОБЪЕКТ — локальный демо-сервер: http://127.0.0.1:${port}/`),
+    console.log(`ОБЪЕКТ: локальный демо-сервер: http://127.0.0.1:${port}/`),
   );
 }
