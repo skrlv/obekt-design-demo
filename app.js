@@ -106,7 +106,7 @@ function populateFilters() {
   const active = catalog.filter((p) => p.active);
   const featured = active.find((p) => p.id === "contour") ?? active[0];
   const inspect = $(".object-inspect");
-  const image = $(".featured-thumb");
+  const image = $(".object-plate img");
   inspect.hidden = !featured;
   if (featured) {
     const title = featured.type + " «" + featured.name + "»";
