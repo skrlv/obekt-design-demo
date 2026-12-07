@@ -1,6 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-type="product">
   <head>
+  <meta name="site-kind" content="other">
+  <meta name="page-type" content="product">
+  <link rel="stylesheet" href="assets/fonts/unbounded/display.css">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ОБЪЕКТ | Вещи, с которыми хочется жить</title>
@@ -16,8 +19,7 @@
   </head>
   <body id="top">
     <div class="demo-banner">
-      Портфолио / демо-магазин · Все товары, варианты отделки и цены тестовые.
-      Оплата отключена. Данные сохраняются в этом браузере.
+      Демо-магазин. Цены условные, подборки сохраняются в этом браузере.
     </div>
     <a class="skip" href="#main">Перейти к содержимому</a>
     <header class="header wrap">
@@ -49,58 +51,22 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-caption">
-          <span>ГАЛЕРЕЯ ПРЕДМЕТНОГО ДИЗАЙНА</span><span>КОЛЛЕКЦИЯ / 01</span>
-        </div>
-        <div class="hero-layout">
-          <div class="hero-copy">
-            <p class="hero-kicker">
-              <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#star"/></svg></span> У каждой вещи своё место.
-            </p>
-            <h1 id="hero-title">
-              Характер<br />пространства.<br /><span>В деталях.</span>
-            </h1>
-            <p class="hero-description">
-              Мебель и свет, с которых начинается ваш интерьер. Найдите предмет,
-              близкий именно вам.
-            </p>
-            <a class="button blue" href="#collection"
-              >Найти свой объект <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#ne"/></svg></span></a
-            >
-            <div class="hero-specimen">
-              <span>01 / 06</span>
-              <p>Шесть предметов.<br />Много способов быть собой.</p>
-            </div>
+      <section class="object-cover wrap" data-enter aria-labelledby="hero-title">
+        <div class="object-sheet">
+          <div class="object-title">
+            <h1 id="hero-title">Мебель<br>и свет<span>.</span></h1>
+            <p>Соберите подборку для дома. Можно сравнить до четырёх предметов по цене, материалам и размерам.</p>
+            <a class="object-collection" href="#collection">Открыть коллекцию <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#down"/></svg></a>
           </div>
-          <figure class="hero-art">
-            <div class="hero-image">
-              <img
-                src="assets/chair-wood.jpg"
-                alt="Чёрный стул на деревянных ножках, графичный силуэт на голубом фоне"
-                fetchpriority="high"
-                width="800"
-                height="1000"
-              />
-            </div>
-            <figcaption>
-              <span>ОБЪЕКТ № 04 / АРКА</span
-              ><button
-                class="hero-detail"
-                data-product="arc"
-                aria-label="Рассмотреть главный объект, стул «Арка»"
-              >
-                Рассмотреть <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#ne"/></svg></span>
-              </button>
-            </figcaption>
-          </figure>
+          <div class="object-classifications" aria-label="Разделы коллекции">
+            <a href="#collection" data-category-shortcut="seating">Сидеть</a>
+            <a href="#collection" data-category-shortcut="tables">Собираться</a>
+            <a href="#collection" data-category-shortcut="light">Освещать</a>
+          </div>
         </div>
-        <div class="hero-bottom">
-          <p>СИДЕТЬ / СОБИРАТЬСЯ / ОСВЕЩАТЬ</p>
-          <span class="hero-rule" aria-hidden="true"></span
-          ><a href="#collection" aria-label="Перейти к коллекции"
-            >К коллекции <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#down"/></svg></span></a
-          >
+        <div class="object-plate">
+          <img src="assets/lounge.jpg" alt="Стул «Контур» с серой тканевой спинкой и деревянными ножками" width="800" height="1000" fetchpriority="high">
+          <button class="object-inspect" data-product="contour" type="button"><span>Стул «Контур»</span> <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></button>
         </div>
       </section>
 
@@ -114,7 +80,7 @@
         </div>
         <div class="section-heading">
           <h2 id="collection-title">
-            Нужная вещь.<br /><span>На своём месте.</span>
+            Коллекция <span>предметов.</span>
           </h2>
           <p>
             Соберите пространство, в котором<br />вам будет хорошо. Начните с
@@ -335,7 +301,7 @@
           <span>03 / В ДЕТАЛЯХ</span><span>НЕБОЛЬШОЕ НАБЛЮДЕНИЕ</span>
         </div>
         <div class="editorial-grid">
-          <div class="editorial-image">
+          <div class="editorial-image" data-moment="picture-develops" data-moment-opts='{"look":"film","duration":1100}'>
             <img
               src="assets/chair-wood.jpg"
               alt="Чёрный стул на деревянных ножках на фоне приглушённого голубого цвета"
@@ -346,7 +312,7 @@
           </div>
           <div class="editorial-copy">
             <span class="eyebrow">ПРЕДМЕТ В ЦЕНТРЕ ВНИМАНИЯ</span>
-            <h2 id="journal-title">Один акцент.<br />Всё меняется.</h2>
+            <h2 id="journal-title">Стул <span>«Арка»</span></h2>
             <p>
               Иногда интерьеру не нужен новый сценарий. Достаточно одного
               точного штриха: графичного силуэта, тёплого дерева или
@@ -362,7 +328,7 @@
       <section class="faq wrap section" aria-labelledby="faq-title">
         <div>
           <span class="eyebrow">ПАРА ВАЖНЫХ ВЕЩЕЙ</span>
-          <h2 id="faq-title">Вопросы<br />по существу.</h2>
+          <h2 id="faq-title">О подборках<br>и заказах</h2>
         </div>
         <div>
           <details>
@@ -394,7 +360,7 @@
     </main>
     <section class="panel-promo wrap">
       <span class="eyebrow">ЕЩЁ ОДИН СЦЕНАРИЙ</span>
-      <h2>За кадром<br />тоже порядок.</h2>
+      <h2>Управление<br />каталогом</h2>
       <p>
         Попробуйте добавить предмет, изменить цену или скрыть товар. На
         публичном сайте изменения видны только вам в этом браузере.
@@ -582,5 +548,6 @@
       ><button data-compare-open>Сравнить объекты <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#ne"/></svg></button
       ><button data-clear-compare aria-label="Очистить сравнение"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/ui-icons.svg#close"/></svg></button>
     </div>
-  </body>
+    <script type="module" src="assets/moments/moments.js"></script>
+</body>
 </html>

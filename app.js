@@ -104,6 +104,21 @@ function populateFilters() {
   const oldM = $("#material-filter").value,
     oldC = $("#color-filter").value;
   const active = catalog.filter((p) => p.active);
+  const featured = active.find((p) => p.id === "contour") ?? active[0];
+  const inspect = $(".object-inspect");
+  const image = $(".object-plate img");
+  inspect.hidden = !featured;
+  if (featured) {
+    const title = featured.type + " «" + featured.name + "»";
+    inspect.dataset.product = featured.id;
+    inspect.querySelector("span").textContent = title;
+    inspect.setAttribute("aria-label", "Рассмотреть " + title);
+    image.src = "assets/" + featured.image;
+    image.alt = title + ", иллюстративная фотография";
+  } else {
+    image.src = "assets/interior.jpg";
+    image.alt = "Светлая гостиная с мебелью";
+  }
   const mats = [...new Set(active.flatMap((p) => p.materials))];
   const colors = [
     ...new Map(active.flatMap((p) => p.colors).map((c) => [c.id, c])).values(),
@@ -144,7 +159,7 @@ function renderProducts() {
     ? shown
         .map(
           (p) =>
-            `<article class="product-card"><div class="product-photo"><button class="product-image-button" data-product="${esc(p.id)}" aria-label="Рассмотреть «${esc(p.name)}»"><img src="assets/${esc(p.image)}" alt="${esc(p.type)} «${esc(p.name)}», иллюстративная фотография" loading="lazy" width="800" height="1000"></button><span class="product-number">ОБЪЕКТ / ${String(catalog.indexOf(p) + 1).padStart(2, "0")}</span><button class="quick-add" data-product="${esc(p.id)}" aria-label="Выбрать отделку «${esc(p.name)}»">${icon("plus")}</button></div><div class="product-meta"><span>${esc(p.type)}</span><span>${esc(p.materials.join(" / "))}</span></div><div class="product-title"><h3><button data-product="${esc(p.id)}">${esc(p.name)}</button></h3><span>${money(p.price)}</span></div><div class="card-swatches" aria-label="Демонстрационные цвета: ${esc(p.colors.map((c) => c.label).join(", "))}">${p.colors.map((c) => `<span class="swatch" style="--swatch:${c.hex}"></span>`).join("")}</div><div class="card-actions"><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favorites.includes(p.id)}" aria-label="${favorites.includes(p.id) ? "Убрать из избранного" : "В избранное"} «${esc(p.name)}»">${icon("heart")}</button><button data-compare="${esc(p.id)}" aria-pressed="${compare.includes(p.id)}">${compare.includes(p.id) ? icon("check") + " В сравнении" : icon("compare") + " Сравнить"}</button></div></article>`,
+            `<article class="product-card"><div class="product-photo"><button class="product-image-button" data-product="${esc(p.id)}" aria-label="Рассмотреть «${esc(p.name)}»"><img src="assets/${esc(p.image)}" alt="${esc(p.type)} «${esc(p.name)}», иллюстративная фотография" loading="lazy" width="800" height="1000"></button><span class="product-number">ОБЪЕКТ / ${String(catalog.indexOf(p) + 1).padStart(2, "0")}</span><button class="quick-add" data-product="${esc(p.id)}" aria-label="Выбрать отделку «${esc(p.name)}»">${icon("plus")}</button></div><div class="product-meta"><span>${esc(p.type)}</span><span>${esc(p.materials.join(" / "))}</span></div><div class="product-title"><h3><button data-product="${esc(p.id)}">${esc(p.name)}</button></h3><span>${money(p.price)}</span></div><div class="card-swatches" role="img" aria-label="Демонстрационные цвета: ${esc(p.colors.map((c) => c.label).join(", "))}">${p.colors.map((c) => `<span class="swatch" style="--swatch:${c.hex}"></span>`).join("")}</div><div class="card-actions"><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favorites.includes(p.id)}" aria-label="${favorites.includes(p.id) ? "Убрать из избранного" : "В избранное"} «${esc(p.name)}»">${icon("heart")}</button><button data-compare="${esc(p.id)}" aria-pressed="${compare.includes(p.id)}">${compare.includes(p.id) ? icon("check") + " В сравнении" : icon("compare") + " Сравнить"}</button></div></article>`,
         )
         .join("")
     : `<div class="no-results"><h3>${favoritesOnly ? "Здесь будет ваша подборка." : "Пока нет совпадений."}</h3><p>${favoritesOnly ? "Отмечайте понравившиеся предметы сердечком." : "Попробуйте другую категорию или уберите часть фильтров."}</p><button class="text-link" data-reset-filters>Показать все объекты ${icon("ne")}</button></div>`;
@@ -397,6 +412,16 @@ $("#product-form").addEventListener("submit", async (event) => {
   }
 });
 document.addEventListener("click", async (event) => {
+  const shortcut = event.target.closest("[data-category-shortcut]");
+  if (shortcut) {
+    resetFilters();
+    const filter = $$("[data-filter]").find((b) => b.dataset.filter === shortcut.dataset.categoryShortcut);
+    if (filter) {
+      filter.click();
+      filter.focus({ preventScroll: true });
+    }
+    return;
+  }
   const t = event.target.closest("button");
   if (!t) return;
   if (t.matches("[data-product]")) openProduct(t.dataset.product, t);
