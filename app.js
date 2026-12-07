@@ -169,6 +169,7 @@ function showDialog(id, trigger) {
   const dialog = $(id);
   dialog.returnFocus = trigger;
   if (!dialog.open) dialog.showModal();
+  if (trigger?.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", "true");
   dialog.scrollTop = 0;
   dialog
     .querySelector("[data-close], [data-close-product], [data-close-cart]")
@@ -618,6 +619,7 @@ $$("dialog").forEach((d) => {
       d.close();
   });
   d.addEventListener("close", () => {
+    if (d.returnFocus?.hasAttribute("aria-expanded")) d.returnFocus.setAttribute("aria-expanded", "false");
     const target = d.returnFocus?.isConnected
       ? d.returnFocus
       : $("[data-filter=all]");
