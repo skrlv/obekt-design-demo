@@ -2209,3 +2209,5 @@ textarea:focus-visible {
   .cart-toggle { min-width: 44px; min-height: 44px; }
 }
 .product-image-button:focus-visible { outline-offset: -5px; outline-width: 3px; }
+
+html:has(:focus-visible) { scroll-behavior: auto; }
