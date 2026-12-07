@@ -42,3 +42,27 @@
 }
 
 .object-plate .studio-photo { object-fit: cover; object-position: center; }
+
+.object-plate { --lens-x: 50%; --lens-y: 47%; isolation: isolate; }
+.object-plate img:not([hidden]) { transform-origin: var(--lens-x) var(--lens-y); animation: none; }
+.object-plate.is-magnified img { transform: scale(2); }
+.object-plate::before, .object-plate::after { content: ''; position: absolute; pointer-events: none; z-index: 1; opacity: .62; }
+.object-plate::before { inset: 12px 16px auto; height: 6px; background: repeating-linear-gradient(90deg,#282c29 0 1px,transparent 1px 8px); }
+.object-plate::after { inset: 19px auto 18px 16px; width: 5px; background: repeating-linear-gradient(0deg,#282c29 0 1px,transparent 1px 8px); }
+.plate-lens { display: flex; align-items: end; justify-content: space-between; gap: 8px; position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0 20px 18px 28px; color: #181c18; background: transparent; border: 0; cursor: zoom-in; }
+.plate-lens[aria-pressed="true"] { cursor: zoom-out; }
+.plate-lens:focus-visible { outline: 3px solid #2439b1; outline-offset: -5px; }
+.lens-scale, .lens-action { padding: 7px 10px; background: #f4f2e9; border: 1px solid #565b56; color: #222723; font: 600 12px/1.3 Onest,Arial,sans-serif; }
+.lens-scale { font-variant-numeric: tabular-nums; }
+.object-spec { border-top: 5px solid #2a3420; }
+@media(prefers-reduced-motion:no-preference) {
+  .object-plate img { transition: transform .48s cubic-bezier(.22,.72,.2,1); }
+  .object-title h1 { animation: catalog-heading .68s cubic-bezier(.18,.72,.2,1) both; }
+  @keyframes catalog-heading { from { transform: translateX(-.15em); clip-path: inset(0 65% 0 0); } }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .editorial .section-line { position: relative; }
+  .editorial .section-line::after { content: ''; position: absolute; bottom: -1px; inset-inline: 0; height: 2px; background: currentColor; transform-origin: left; transform: scaleX(.06); transition: transform .7s cubic-bezier(.2,.75,.2,1); }
+  .editorial.is-in-view .section-line::after { transform: scaleX(1); }
+}

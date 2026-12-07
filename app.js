@@ -100,6 +100,22 @@ function renderCounts() {
     `Открыть корзину, товаров: ${totals.count}`,
   );
 }
+const plate = $(".object-plate");
+const lens = $(".plate-lens");
+function setMagnification(active) {
+  lens.setAttribute("aria-pressed", String(active));
+  plate.classList.toggle("is-magnified", active);
+  lens.querySelector(".lens-scale").textContent = active ? "2×" : "1×";
+  lens.querySelector(".lens-action").textContent = active ? "Общий вид" : "Рассмотреть фактуру";
+}
+lens.addEventListener("click", () => setMagnification(lens.getAttribute("aria-pressed") === "false"));
+lens.addEventListener("keydown", event => { if (event.key === "Escape") setMagnification(false); });
+lens.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch" || !plate.classList.contains("is-magnified")) return;
+  const bounds = plate.getBoundingClientRect();
+  plate.style.setProperty("--lens-x", (event.clientX - bounds.left) / bounds.width * 100 + "%");
+  plate.style.setProperty("--lens-y", (event.clientY - bounds.top) / bounds.height * 100 + "%");
+});
 let featuredId = "contour";
 function renderCoverSamples(active, rebuildButtons = true) {
   const featured = active.find(item => item.id === featuredId) ?? active[0];
@@ -118,6 +134,11 @@ function renderCoverSamples(active, rebuildButtons = true) {
   image.srcset = hasStudioPhoto
     ? "assets/study-" + featured.id + "-650.webp 650w, " + photoSource + " 1200w"
     : "";
+  if (changedPhoto) {
+    setMagnification(false);
+    plate.style.removeProperty("--lens-x");
+    plate.style.removeProperty("--lens-y");
+  }
   image.src = photoSource;
   image.classList.toggle("studio-photo", hasStudioPhoto);
   image.alt = title + ", иллюстративная фотография";
@@ -714,3 +735,13 @@ populateFilters();
 renderProducts();
 renderCart();
 save();
+
+const journal = document.querySelector(".editorial");
+if (journal && "IntersectionObserver" in window) {
+  const reading = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    journal.classList.add("is-in-view");
+    reading.disconnect();
+  }, { threshold: .12 });
+  reading.observe(journal);
+}
