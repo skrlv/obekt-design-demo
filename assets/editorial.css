@@ -1,0 +1,44 @@
+.object-cover { display: block; padding-block: 18px clamp(36px,4vw,60px); min-height: 0; }
+.object-mast { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-block: 1px solid #56574d; min-height: 48px; }
+.object-mast > span, .spec-label { font: 650 11px/1.4 Onest,Arial,sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.object-collection { width: auto; background: transparent; color: #16271a; padding-inline: 0; min-height: 44px; }
+.object-collection:hover { background: transparent; text-decoration: underline; }
+.object-title { margin: 0; padding: clamp(18px,2.5vw,40px) 0; background: transparent; color: #20231a; }
+.object-title h1 { font: 500 clamp(60px,7.9vw,133px)/.98 Unbounded,Arial,sans-serif; letter-spacing: -.085em; }
+.object-title h1 em { font-style: normal; color: #505747; }
+.object-title h1 span { color: #20419e; }
+.object-study { display: grid; grid-template-columns: minmax(0,1.34fr) minmax(0,1fr); }
+.object-study[hidden] { display: none; }
+.object-plate { position: relative; grid-row: auto; height: clamp(320px,35vw,510px); background: #c5c5c5; overflow: hidden; }
+.object-plate img { width: 100%; height: 100%; object-fit: contain; }
+.object-spec { display: flex; flex-direction: column; align-items: start; justify-content: center; padding: clamp(22px,3.8vw,66px); background: #d9ee80; color: #202619; }
+.spec-label { margin: 0 0 8px; }
+.object-spec h2 { margin: 0; font: 500 clamp(34px,4vw,75px)/1.06 Unbounded,sans-serif; letter-spacing: -.075em; }
+.object-measures { width: 100%; margin: 18px 0; }
+.object-measures > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid #76854d; padding: 8px 0; font-size: 14px; }
+.object-measures dd { margin: 0; font-variant-numeric: tabular-nums; }
+.object-inspect { position: static; min-height: 44px; background: #262b22; color: #f9fbe9; }
+.object-inspect:hover { background: #394535; }
+.object-samples { display: flex; gap: 8px; margin-top: 18px; }
+.object-samples button { padding: 3px; border: 2px solid transparent; background: transparent; width: 48px; height: 50px; }
+.object-samples button[aria-pressed="true"] { border-color: #202619; }
+.object-samples img { width: 100%; height: 100%; object-fit: cover; }
+.object-classifications { display: grid; grid-template-columns: repeat(3,1fr); background: transparent; border-top: 0; color: #253020; padding: 0; gap: 16px; }
+.object-classifications a { min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding-inline: 2px; border-bottom: 1px solid #7a7b6f; }
+.collection .section-heading { border-top: 2px solid #262923; padding-top: 18px; }
+.product-title h3 button { font-family: Unbounded,Arial,sans-serif; font-size: .88em; letter-spacing: -.04em; }
+@media (max-width: 700px) {
+  .object-cover { min-height: 0; padding-block: 10px 25px; }
+  .object-title h1 { font-size: clamp(35px,7.6vw,58px); }
+  .object-study { grid-template-columns: 1fr; }
+  .object-plate { height: clamp(238px,62vw,365px); }
+  .object-spec { position: relative; padding: 17px; }
+  .object-spec h2 { font-size: 32px; max-width: 100%; }
+  .object-measures { margin: 12px 0; }
+  .object-samples { position: static; margin-top: 10px; }
+  .object-classifications { gap: 8px; }
+  .object-classifications a { font-size: 12px; gap: 1px; }
+  .object-collection { gap: 5px; font-size: 12px; }
+}
+
+.object-plate .studio-photo { object-fit: cover; object-position: center; }

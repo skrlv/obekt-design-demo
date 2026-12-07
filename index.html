@@ -15,8 +15,9 @@
     <meta name="theme-color" content="#eae9e5" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css?v=b3bbd26bf" />
-    <script src="app.js?v=07bddde92" type="module"></script>
-  </head>
+    <script src="app.js?v=73083d392" type="module"></script>
+    <link rel="stylesheet" href="assets/editorial.css?v=8e5ebf809">
+</head>
   <body id="top">
     <div class="demo-banner">
       Демо-магазин. Цены условные, подборки сохраняются в этом браузере.
@@ -54,23 +55,29 @@
       </div>
     </header>
     <main id="main">
-      <section class="object-cover wrap" data-enter aria-labelledby="hero-title">
-        <div class="object-sheet">
-          <div class="object-title">
-            <h1 id="hero-title">Мебель<br>и свет<span>.</span></h1>
-            <p>Соберите подборку для дома. Можно сравнить до четырёх предметов по цене, материалам и размерам.</p>
-            <a class="object-collection" href="#collection">Открыть коллекцию <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#down"/></svg></a>
+      <section class="object-cover wrap" aria-labelledby="hero-title">
+        <div class="object-mast"><span>Предметный каталог</span><a class="object-collection" href="#collection">Открыть коллекцию <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#down"/></svg></a></div>
+        <div class="object-title"><h1 id="hero-title">Мебель <em>и свет<span>.</span></em></h1></div>
+        <div class="object-study">
+          <div class="object-plate">
+            <img class="studio-photo" src="assets/study-contour-1200.webp" srcset="assets/study-contour-650.webp 650w, assets/study-contour-1200.webp 1200w" sizes="(max-width: 700px) 94vw, 52vw" alt="Стул «Контур» с серой тканевой спинкой" width="1200" height="800" fetchpriority="high">
           </div>
-          <div class="object-classifications" aria-label="Разделы коллекции">
-            <a href="#collection" data-category-shortcut="seating">Сидеть</a>
-            <a href="#collection" data-category-shortcut="tables">Собираться</a>
-            <a href="#collection" data-category-shortcut="light">Освещать</a>
+          <div class="object-spec">
+            <p class="spec-label">Предмет на обложке</p>
+            <h2 data-cover-name>Контур</h2>
+            <dl class="object-measures">
+              <div><dt>Размер</dt><dd data-cover-size>58 × 57 × 81 см</dd></div>
+              <div><dt>Стоимость</dt><dd data-cover-price>18 900 ₽</dd></div>
+            </dl>
+            <button class="object-inspect" data-product="contour" type="button"><span>Стул «Контур»</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></button>
+            <div class="object-samples" role="group" aria-label="Выбрать предмет для просмотра"></div>
           </div>
         </div>
-        <div class="object-plate">
-          <img src="assets/lounge.jpg" alt="Стул «Контур» с серой тканевой спинкой и деревянными ножками" width="800" height="1000" fetchpriority="high">
-          <button class="object-inspect" data-product="contour" type="button"><span>Стул «Контур»</span> <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></button>
-        </div>
+        <nav class="object-classifications" aria-label="Разделы коллекции">
+          <a href="#collection" data-category-shortcut="seating">Сидеть <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></a>
+          <a href="#collection" data-category-shortcut="tables">Собираться <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></a>
+          <a href="#collection" data-category-shortcut="light">Освещать <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></a>
+        </nav>
       </section>
 
       <section

@@ -100,25 +100,70 @@ function renderCounts() {
     `Открыть корзину, товаров: ${totals.count}`,
   );
 }
+let featuredId = "contour";
+function renderCoverSamples(active, rebuildButtons = true) {
+  const featured = active.find(item => item.id === featuredId) ?? active[0];
+  const details = $(".object-inspect");
+  const samples = $(".object-samples");
+  const image = $(".object-plate img");
+  const cover = $(".object-study");
+  cover.hidden = !featured;
+  if (!featured) { samples.replaceChildren(); return; }
+  featuredId = featured.id;
+  const title = featured.type + " «" + featured.name + "»";
+  const studioPhotos = { contour: "lounge.jpg", circle: "table.jpg", arc: "chair-wood.jpg" };
+  const hasStudioPhoto = studioPhotos[featured.id] === featured.image;
+  const photoSource = hasStudioPhoto ? "assets/study-" + featured.id + "-1200.webp" : "assets/" + featured.image;
+  const changedPhoto = image.getAttribute("src") !== photoSource;
+  image.srcset = hasStudioPhoto
+    ? "assets/study-" + featured.id + "-650.webp 650w, " + photoSource + " 1200w"
+    : "";
+  image.src = photoSource;
+  image.classList.toggle("studio-photo", hasStudioPhoto);
+  image.alt = title + ", иллюстративная фотография";
+  if (changedPhoto && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    image.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+  }
+  $("[data-cover-name]").textContent = featured.name;
+  $("[data-cover-size]").textContent = featured.size;
+  $("[data-cover-price]").textContent = money(featured.price);
+  details.dataset.product = featured.id;
+  details.querySelector("span").textContent = title;
+  details.setAttribute("aria-label", "Рассмотреть " + title);
+  if (!rebuildButtons) {
+    for (const button of samples.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.coverSample === featured.id));
+    }
+    return;
+  }
+  const preferred = ["contour", "circle", "arc"].map(id => active.find(item => item.id === id)).filter(Boolean);
+  const selection = [...new Set([...preferred, ...active])].slice(0, 3);
+  if (!selection.includes(featured)) selection[selection.length - 1] = featured;
+  const focused = document.activeElement?.closest("[data-cover-sample]")?.dataset.coverSample;
+  samples.replaceChildren(...selection.map(product => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.coverSample = product.id;
+    button.setAttribute("aria-pressed", String(product.id === featured.id));
+    button.setAttribute("aria-label", product.name);
+    const thumbnail = new Image();
+    thumbnail.alt = "";
+    thumbnail.src = "assets/" + product.image;
+    button.append(thumbnail);
+    button.addEventListener("click", () => {
+      if (featuredId === product.id) return;
+      featuredId = product.id;
+      renderCoverSamples(catalog.filter(item => item.active), false);
+    });
+    return button;
+  }));
+  if (focused) [...samples.children].find(button => button.dataset.coverSample === focused)?.focus({preventScroll:true});
+}
 function populateFilters() {
   const oldM = $("#material-filter").value,
     oldC = $("#color-filter").value;
   const active = catalog.filter((p) => p.active);
-  const featured = active.find((p) => p.id === "contour") ?? active[0];
-  const inspect = $(".object-inspect");
-  const image = $(".object-plate img");
-  inspect.hidden = !featured;
-  if (featured) {
-    const title = featured.type + " «" + featured.name + "»";
-    inspect.dataset.product = featured.id;
-    inspect.querySelector("span").textContent = title;
-    inspect.setAttribute("aria-label", "Рассмотреть " + title);
-    image.src = "assets/" + featured.image;
-    image.alt = title + ", иллюстративная фотография";
-  } else {
-    image.src = "assets/interior.jpg";
-    image.alt = "Светлая гостиная с мебелью";
-  }
+  renderCoverSamples(active);
   const mats = [...new Set(active.flatMap((p) => p.materials))];
   const colors = [
     ...new Map(active.flatMap((p) => p.colors).map((c) => [c.id, c])).values(),
