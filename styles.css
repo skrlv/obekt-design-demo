@@ -2211,3 +2211,17 @@ textarea:focus-visible {
 .product-image-button:focus-visible { outline-offset: -5px; outline-width: 3px; }
 
 html:has(:focus-visible) { scroll-behavior: auto; }
+
+/* Interactive model composition */
+.scene-obekt {--scene-paper:#e3e3d9;min-height:clamp(440px,65svh,700px) !important;}
+.scene-obekt .model-visual {background:#d8d8cf;}
+.scene-obekt .model-visual > img.model-poster,.scene-obekt .model-visual > video.model-film {object-fit:contain;}
+.object-sheet {position:relative;}
+.object-sheet .object-inspect {display:flex;align-items:center;justify-content:flex-start;gap:11px;position:static;align-self:flex-start;margin:0 0 16px;padding:3px 13px 3px 3px;border-radius:4px;border:0;background:#f1efe6;color:#20211f;font-size:13px;}
+.object-inspect .featured-thumb {width:40px;height:36px;object-fit:cover;}
+.object-sheet .object-inspect[hidden] {display:none;}
+@media(max-width:700px) {
+ .object-cover {display:flex;flex-direction:column;gap:0;min-height:0;}
+ .object-sheet {display:contents;}.object-title {order:0;}.scene-obekt {order:1;min-height:clamp(285px,77vw,430px) !important;}
+ .object-classifications {order:2;padding-block:10px;}.object-sheet .object-inspect {order:3;align-self:stretch;margin:0;border-radius:0;padding:5px 10px;justify-content:flex-start;}.object-sheet .object-inspect svg {margin-left:auto;}
+}
